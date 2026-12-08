@@ -1516,18 +1516,14 @@
                                     <span id="kit-total-items-badge" class="bg-fsgold text-black font-bold text-xs px-2.5 py-0.5 rounded-full">0 pz</span>
                                 </div>
 
-                                <div class="grid grid-cols-3 gap-2 mb-4 text-center">
-                                    <div id="tier-15" class="p-2 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black/40 transition-all">
-                                        <span class="block text-xs font-bold text-fsgold">15% OFF</span>
+                                <div class="grid grid-cols-2 gap-2 mb-4 text-center">
+                                    <div id="tier-25" class="p-2 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black/40 transition-all">
+                                        <span class="block text-xs font-bold text-fsgold">25% OFF</span>
                                         <span class="text-[9px] text-gray-500 block uppercase">5+ pz</span>
                                     </div>
                                     <div id="tier-30" class="p-2 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black/40 transition-all">
                                         <span class="block text-xs font-bold text-fsgold">30% OFF</span>
                                         <span class="text-[9px] text-gray-500 block uppercase">10+ pz</span>
-                                    </div>
-                                    <div id="tier-40" class="p-2 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black/40 transition-all">
-                                        <span class="block text-xs font-bold text-fsgold">40% OFF</span>
-                                        <span class="text-[9px] text-gray-500 block uppercase">20+ pz</span>
                                     </div>
                                 </div>
 
@@ -2365,9 +2361,8 @@
             const discountAmountEl = document.getElementById('kit-discount-amount');
             const totalPriceEl = document.getElementById('kit-total-price');
             
-            const tier15 = document.getElementById('tier-15');
+            const tier25 = document.getElementById('tier-25');
             const tier30 = document.getElementById('tier-30');
-            const tier40 = document.getElementById('tier-40');
 
             if (!container) return;
 
@@ -2377,17 +2372,14 @@
             if(badge) badge.innerText = `${totalKitDecants} pz`;
 
             let discountPercent = 0;
-            if (totalKitDecants >= 20) discountPercent = 0.40;
-            else if (totalKitDecants >= 10) discountPercent = 0.30;
-            else if (totalKitDecants >= 5) discountPercent = 0.15;
+            if (totalKitDecants >= 10) discountPercent = 0.30;
+            else if (totalKitDecants >= 5) discountPercent = 0.25;
 
-            if(tier15) tier15.className = 'p-2 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black/40 transition-all';
+            if(tier25) tier25.className = 'p-2 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black/40 transition-all';
             if(tier30) tier30.className = 'p-2 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black/40 transition-all';
-            if(tier40) tier40.className = 'p-2 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-black/40 transition-all';
 
-            if (discountPercent === 0.15 && tier15) tier15.className = 'p-2 rounded-xl border-2 border-fsgold bg-amber-500/10 shadow-md transition-all scale-105';
+            if (discountPercent === 0.25 && tier25) tier25.className = 'p-2 rounded-xl border-2 border-fsgold bg-amber-500/10 shadow-md transition-all scale-105';
             if (discountPercent === 0.30 && tier30) tier30.className = 'p-2 rounded-xl border-2 border-fsgold bg-amber-500/10 shadow-md transition-all scale-105';
-            if (discountPercent === 0.40 && tier40) tier40.className = 'p-2 rounded-xl border-2 border-fsgold bg-amber-500/10 shadow-md transition-all scale-105';
 
             let rawSubtotal = 0;
             let html = '';
@@ -2445,9 +2437,8 @@
 
             const totalKitDecants = kitItems.reduce((sum, item) => sum + item.quantity, 0);
             let discountPercent = 0;
-            if (totalKitDecants >= 20) discountPercent = 0.40;
-            else if (totalKitDecants >= 10) discountPercent = 0.30;
-            else if (totalKitDecants >= 5) discountPercent = 0.15;
+            if (totalKitDecants >= 10) discountPercent = 0.30;
+            else if (totalKitDecants >= 5) discountPercent = 0.25;
 
             let rawSubtotal = 0;
             let mensaje = `*KIT DE EMPRENDIMIENTO - F SOCIETY*\n\nHola, me gustaría confirmar mi pedido de Kit de Emprendimiento:\n\n`;
